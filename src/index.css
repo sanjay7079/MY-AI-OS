@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-black text-white font-sans antialiased overflow-x-hidden min-h-screen selection:bg-gold selection:text-black;
+    background-image: 
+      radial-gradient(circle at top right, rgba(212, 175, 55, 0.05), transparent 40%),
+      radial-gradient(circle at bottom left, rgba(212, 175, 55, 0.03), transparent 30%),
+      radial-gradient(circle at center, #0a0a0a 0%, #000000 100%);
+    background-attachment: fixed;
+  }
+  
+  /* Custom scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-bg;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gold/20 rounded-full hover:bg-gold/40 transition-colors duration-200;
+  }
+}
+
+@layer components {
+  /* Glassmorphism Cards */
+  .glass-card {
+    @apply bg-dark-card/60 backdrop-blur-md border border-gold/10 rounded-xl transition-all duration-300;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+  
+  .glass-card-hover {
+    @apply hover:border-gold/25 hover:shadow-gold-glow transition-all duration-300;
+  }
+  
+  .glass-panel {
+    @apply bg-[#0e0e0e]/80 backdrop-blur-lg border-r border-gold/10;
+  }
+  
+  /* Input fields */
+  .input-field {
+    @apply w-full bg-dark-surface border border-gold/15 rounded-lg px-4 py-2 text-white placeholder-dark-muted focus:outline-none focus:border-gold/60 focus:shadow-gold-glow transition-all duration-200;
+  }
+  
+  /* Buttons */
+  .btn-gold {
+    @apply bg-gold text-black font-semibold px-4 py-2 rounded-lg hover:bg-gold-glow hover:shadow-gold-glow-lg transition-all duration-300 active:scale-95 cursor-pointer;
+  }
+  
+  .btn-outline {
+    @apply border border-gold/40 text-gold font-semibold px-4 py-2 rounded-lg hover:bg-gold/10 transition-all duration-300 active:scale-95 cursor-pointer;
+  }
+
+  .btn-danger {
+    @apply bg-red-600/80 border border-red-500/30 text-white font-semibold px-4 py-2 rounded-lg hover:bg-red-700 transition-all duration-300 active:scale-95 cursor-pointer;
+  }
+  
+  /* Text Glow */
+  .text-glow {
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.35; }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
